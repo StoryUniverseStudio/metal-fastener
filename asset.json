@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "schema": 1,
+  "name": "metal-fastener",
+  "title": "Metal fastener",
+  "description": "One adjustable nail, rivet or stud for Blender.",
+  "version": "1.0.2",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/metal-fastener",
+  "blender": {
+    "tested": "5.3"
+  }
+}
