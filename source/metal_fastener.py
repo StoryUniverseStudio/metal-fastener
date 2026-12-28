@@ -80,7 +80,7 @@ def build():
         z=mul(Hq,nhead,pick(t,rose,sub(1.,mul(f,f,.06)),add(.14,mul(.86,sqrt(sub(1.,mul(fr,fr))))),sub(1.,mul(f,f,c,c,.35)),0.,0.,0.,0.))
         a=mul(cl(div(tB,.7),0.,1.),H); z=sub(z,mul(e,sub(1.,cos(a)))); r=add(r,mul(e,sin(a))); z=mul(z,sub(1.,cl(div(sub(tB,.7),.3),0.,1.)))
         Rw=mx(mul(gi['Washer size'],.5),mul(Re,1.12)); r=add(r,mul(sub(Rw,r),tC,w)); z=add(z,mul(wt,sub(1.,tD)),mul(Hq,tU,cs[q],-1.)); r=sw(tU,mul(r,wob),rs(sa if q==0 else sb))
-        back=mx(mul(tC,w),tU); ky=sw(isT,1.,sw(back,div(mul(surf,1.15),Re),1.)); sp=pick(sq,9.,2.); pw=sw(tU,sw(plain[q],sw(mul(isT,sub(1.,mul(tC,w))),2.,8.),sp),sp)
+        back=mx(mul(tC,w),tU); ky=sw(isT,1.,sw(back,div(mul(surf,1.15),Re),1.)); sp=pick(sq,9.,2.); pw=sw(mul(tU,tU),sw(plain[q],sw(mul(isT,sub(1.,mul(tC,w))),2.,8.),sp),sp)
         s=sub(base,z) if q==0 else add(base,z); near=mul(gauss(div(sub(f,1.),.055)),hd,sub(1.,tU)); near=mx(near,mul(gauss(div(sub(tB,.4),.5)),gt(tB,0.),hd,sub(1.,mx(tC,tU)))); return s,r,ky,pw,near
     E1=end(0,mn(i,nE)); E2=end(1,mn(sub(nrow,i),nE)); u=cl(sub(i,nE),0.,sub(nrow,mul(nE,2.))); s=k0=sa
     for n,a,b in((nt,sa,k1),(ns,k1,k2),(nb,k2,k3),(nr,k3,k4),(nt,k4,sb)): s=add(s,mul(cl(div(u,n),0.,1.),sub(b,a))); u=sub(u,n)

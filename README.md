@@ -128,4 +128,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.0.1:** the underside of a head no longer pokes past its rim above a wide, square shaft
 - **1.0.0:** first version
