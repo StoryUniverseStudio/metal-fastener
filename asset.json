@@ -1,25 +1,232 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "metal-fastener",
   "title": "Metal fastener",
   "description": "One adjustable nail, rivet or stud for Blender.",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-fastener",
-  "tags": [
-    "blacksmith",
-    "fastener",
-    "hardware",
-    "iron",
-    "metalwork",
-    "nail",
-    "rivet",
-    "stud"
-  ],
+  "tags": ["blacksmith", "fastener", "hardware", "iron", "metalwork", "nail", "rivet", "stud"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "rose-head-nail-50",
+      "name": "Rose-head nail 50",
+      "offer": {"kind": "node_group", "name": "Metal fastener"},
+      "settings": {"Seed": 1}
+    },
+    {
+      "id": "rose-head-nail-100",
+      "name": "Rose-head nail 100",
+      "offer": {"kind": "node_group", "name": "Metal fastener"},
+      "settings": {"Seed": 2, "Length": 0.1, "Shaft width": 0.006, "Size 1": 0.018, "Height 1": 0.006, "Height 2": 0.02}
+    },
+    {
+      "id": "floor-nail-65",
+      "name": "Floor nail 65",
+      "offer": {"kind": "node_group", "name": "Metal fastener"},
+      "settings": {"Seed": 3, "Length": 0.065, "Shaft width": 0.0045, "End 1": "T-head", "Size 1": 0.016, "Height 1": 0.003, "Height 2": 0.014}
+    },
+    {
+      "id": "clenched-nail-30",
+      "name": "Clenched nail 30",
+      "offer": {"kind": "node_group", "name": "Metal fastener"},
+      "settings": {"Seed": 4, "Length": 0.03, "End 2": "Clenched", "Size 2": 0.016}
+    },
+    {
+      "id": "domed-rivet-10",
+      "name": "Domed rivet 10",
+      "offer": {"kind": "node_group", "name": "Metal fastener"},
+      "settings": {
+        "Seed": 5,
+        "Shaft shape": "Round",
+        "Taper": 0.0,
+        "End 1": "Domed",
+        "End 2": "Domed",
+        "Length": 0.01,
+        "Shaft width": 0.004,
+        "Size 1": 0.008,
+        "Height 1": 0.0033,
+        "Size 2": 0.008,
+        "Height 2": 0.0033
+      }
+    },
+    {
+      "id": "domed-rivet-20",
+      "name": "Domed rivet 20",
+      "offer": {"kind": "node_group", "name": "Metal fastener"},
+      "settings": {
+        "Seed": 6,
+        "Shaft shape": "Round",
+        "Taper": 0.0,
+        "End 1": "Domed",
+        "End 2": "Domed",
+        "Length": 0.02,
+        "Shaft width": 0.008,
+        "Size 1": 0.016,
+        "Height 1": 0.0065,
+        "Size 2": 0.016,
+        "Height 2": 0.0065
+      }
+    },
+    {
+      "id": "washer-rivet-20",
+      "name": "Washer rivet 20",
+      "offer": {"kind": "node_group", "name": "Metal fastener"},
+      "settings": {
+        "Seed": 7,
+        "Shaft shape": "Round",
+        "Taper": 0.0,
+        "End 1": "Domed",
+        "End 2": "Domed",
+        "Length": 0.02,
+        "Shaft width": 0.006,
+        "Size 1": 0.012,
+        "Height 1": 0.005,
+        "Size 2": 0.01,
+        "Height 2": 0.0035,
+        "Washer 2": true
+      }
+    },
+    {
+      "id": "rose-head-stud",
+      "name": "Rose-head stud",
+      "offer": {"kind": "node_group", "name": "Metal fastener"},
+      "settings": {"Seed": 8, "Length": 0.004, "End 2": "None"}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Metal fastener",
+        "kind": "node_group",
+        "file": "Metal fastener.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.05,
+            "min": 0.0005,
+            "max": 1.0,
+            "description": "From under End 1 to under End 2, or to the tip of a point. For a rivet, the thickness of what it holds"
+          },
+          {"name": "Shaft width", "type": "number", "unit": "m", "default": 0.004, "min": 0.0004, "max": 0.1},
+          {"name": "Shaft shape", "type": "choice", "default": "Square", "choices": ["Square", "Round"]},
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 0.9,
+            "description": "How much thinner it gets towards End 2"
+          },
+          {
+            "name": "Bend",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "For old, pulled nails"
+          },
+          {
+            "name": "End 1",
+            "type": "choice",
+            "default": "Rose",
+            "choices": ["Rose", "Flat", "Domed", "T-head", "Countersunk", "Point", "None"]
+          },
+          {"name": "Size 1", "type": "number", "unit": "m", "default": 0.012, "min": 0.0005, "max": 0.3, "description": "Head diameter"},
+          {
+            "name": "Height 1",
+            "type": "number",
+            "unit": "m",
+            "default": 0.004,
+            "min": 0.0002,
+            "max": 0.1,
+            "description": "Head height, or the length of a point"
+          },
+          {"name": "Washer 1", "type": "boolean", "default": false},
+          {
+            "name": "End 2",
+            "type": "choice",
+            "default": "Point",
+            "choices": ["Rose", "Flat", "Domed", "T-head", "Countersunk", "Point", "None", "Clenched"]
+          },
+          {
+            "name": "Size 2",
+            "type": "number",
+            "unit": "m",
+            "default": 0.012,
+            "min": 0.0005,
+            "max": 0.3,
+            "description": "Head diameter, or the length of a clenched tail"
+          },
+          {
+            "name": "Height 2",
+            "type": "number",
+            "unit": "m",
+            "default": 0.012,
+            "min": 0.0002,
+            "max": 0.1,
+            "description": "Head height, or the length of a point"
+          },
+          {"name": "Washer 2", "type": "boolean", "default": false},
+          {"name": "Washer size", "type": "number", "unit": "m", "default": 0.018, "min": 0.001, "max": 0.5, "description": "Diameter"},
+          {"name": "Washer thickness", "type": "number", "unit": "m", "default": 0.0015, "min": 0.0002, "max": 0.03},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different fastener for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Heads slightly out of round, from being made by hand"
+          },
+          {
+            "name": "Hammer marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small, shallow dents"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Brighter, rubbed edges"
+          },
+          {
+            "name": "Pitting",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small rust pits. Hero only"
+          }
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Metal fastener", "kind": "object", "file": "Metal fastener.blend"}
+    ]
   }
 }

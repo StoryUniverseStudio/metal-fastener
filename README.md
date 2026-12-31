@@ -12,7 +12,7 @@ One adjustable nail, rivet or stud for Blender. It's a shaft with two ends, and 
 ## Quick start
 
 1. **For an adjustable one,** open `Metal fastener.blend`, or append the **Metal fastener** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder **Metal** material with [Forged iron](https://github.com/StoryUniverseStudio/forged-iron), which is what the pictures here show, or with your own.
 
 The origin is under End 1, so it sits straight on a surface or in a hole, with the shaft pointing down. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -58,7 +58,13 @@ For rivets, set Shaft shape to Round and Taper to 0.
 
 At the back, Unevenness, Hammer marks and Pitting are at 1, with some Bend. At the front, they're at 0.
 
-## Ready-made fasteners
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "rose-head-nail-50:Hero"
+```
 
 | Fastener | Length | Shaft |
 |---|---|---|
@@ -71,17 +77,17 @@ At the back, Unevenness, Hammer marks and Pitting are at 1, with some Bend. At t
 | Washer rivet 20 | Holds 20 mm | 6 mm round |
 | Rose-head stud | Head only | 4 mm square |
 
-Names, sizes and origins match in every file, so you can swap one level for another. There are no screws or threaded bolts.
+Names, sizes and origins match at every level, so you can swap one level for another. There are no screws or threaded bolts.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions of a nail, a clenched nail and a rivet](images/detail-levels.jpg)
 
-| Level | File | Faces on Rose-head nail 50 |
-|---|---|---|
-| Hero | `Metal fastener - Hero.blend` | About 9,300 |
-| Standard | `Metal fastener - Standard.blend` | About 270 |
-| Background | `Metal fastener - Background.blend` | 48 |
+| Level | Faces on Rose-head nail 50 |
+||---|---|
+| Hero | About 9,300 |
+| Standard | About 270 |
+| Background | 48 |
 
 ![Close-up of a rose head at Hero detail](images/close-up.jpg)
 
@@ -90,13 +96,9 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - The UV map is called `UVMap`. One UV unit is 1 metre.
 - Two point attributes, from 0 to 1, are there for your material to use: `wear` for rubbed edges and `cavity` for rust pits.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -128,6 +130,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.3:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.0.2:** adds asset.json, which lists the version and what this needs
 - **1.0.1:** the underside of a head no longer pokes past its rim above a wide, square shaft
